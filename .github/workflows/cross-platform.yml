@@ -49,6 +49,8 @@ jobs:
           npm ci --prefix desktop
       - name: Install Python dependencies
         run: python -m pip install pytest mypy==2.4.0 -r .agents/skills/data-access/scripts/requirements.txt
+      - name: Regenerate data-source catalog
+        run: python datasources/gen_catalog.py
       - name: Orchestrator full suite and typecheck
         if: runner.os != 'Windows'
         run: |
